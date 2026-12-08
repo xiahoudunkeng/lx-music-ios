@@ -6,7 +6,9 @@
 
 已实现 iOS 侧的音源脚本执行桥接、加密、文件导入、文件读写、侧栏、安全区域和播放器接口适配，并添加 macOS 云端构建。
 
-Windows 与 GitHub macOS 上已完成的检查见 [验证记录](ios-validation.md)。原生 AES/RSA 测试和 Xcode 设备归档已通过；IPA 打包遇到的 lipo 参数问题已修正，正在重试。目前尚未生成可供安装的 IPA，也未在 iPhone 真机测试。源代码完成第一轮适配，不等同于已经可用的 iOS 应用。
+Windows 与 GitHub macOS 上已完成的检查见 [验证记录](ios-validation.md)。[云端构建 48018918491](https://github.com/xiahoudunkeng/lx-music-ios/actions/runs/48018918491) 已成功完成 Xcode 设备归档、IPA 打包和上传。产物为 iPhoneOS / arm64 未签名 IPA，版本 1.9.4（81），最低 iOS 15.1，约 9.7 MB。
+
+IPA 已下载并通过 ZIP 完整性、Mach-O 设备平台与架构、资源及 Hermes framework 依赖检查。它尚未签名安装，也未在 iPhone 真机测试；真实在线音源、实际播放、锁屏与控制中心行为仍待验证。
 
 ## 不用 Mac 的构建流程
 
