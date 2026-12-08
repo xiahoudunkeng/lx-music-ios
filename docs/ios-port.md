@@ -6,7 +6,7 @@
 
 已实现 iOS 侧的音源脚本执行桥接、加密、文件导入、文件读写、侧栏、安全区域和播放器接口适配，并添加 macOS 云端构建。
 
-Windows 上已完成的检查与仍待进行的验证见 [验证记录](ios-validation.md)。原生工程尚未在 Xcode 上编译，尚未生成可供安装的 IPA，也未在 iPhone 真机测试。源代码完成第一轮适配，不等同于已经可用的 iOS 应用。
+Windows 与 GitHub macOS 上已完成的检查见 [验证记录](ios-validation.md)。原生 AES/RSA 测试已通过，Xcode 设备归档正在运行；目前尚未生成可供安装的 IPA，也未在 iPhone 真机测试。源代码完成第一轮适配，不等同于已经可用的 iOS 应用。
 
 ## 不用 Mac 的构建流程
 
@@ -51,7 +51,7 @@ iPhone 上如出现提示，按系统要求信任开发者和启用开发者模�
 - 测试侧栏、播放详情、横竖屏、灵动岛和底部手势区；需要真机确认没有遮挡。
 - 如需歌单同步，允许系统的本地网络访问，并测试与电脑的同步。
 
-应用沿用上游的自定义音源机制；不附送音源或可用歌曲 URL。格式支持也受 iOS 原生播放器约束，例如 FLAC/OGG 及特殊流媒体需按实际文件验证。
+应用沿用上游的自定义音源机制；不附送音源或可用歌曲 URL。真实音源和真机播放尚未验证，具体验收条件见 [音源验证说明](ios-validation.md#音源可用性的验收条件)。格式支持也受 iOS 原生播放器约束，例如 FLAC/OGG 及特殊流媒体需按实际文件验证。
 
 ## 当前范围与限制
 
@@ -77,4 +77,4 @@ npm run bundle:ios
 
 `prepare:ios` 会为固定版本的 TrackPlayer iOS 源码补上两个遗漏的 Promise resolve，脚本可重复运行。不要手工修改 node_modules；重装后重新运行此脚本。
 
-真正的设备编译需 macOS/Xcode。云端使用 macOS 15、Xcode 16.4、Ruby 3.3、CocoaPods 1.16.2。`scripts/ios/crypto-smoke.m` 在 macOS 上验证 CommonCrypto/Security 的 AES/RSA 格式后再执行设备编译。构建结果必须包含 main.jsbundle、音源预加载脚本和字体，并验证产物为 iPhoneOS/arm64 后才打包。
+真正的设备编译需 macOS/Xcode。云端使用 macOS 15 Intel runner、Xcode 16.4、Ruby 3.3、CocoaPods 1.16.2。`scripts/ios/crypto-smoke.m` 在 macOS 上验证 CommonCrypto/Security 的 AES/RSA 格式后再执行设备编译。构建结果必须包含 main.jsbundle、音源预加载脚本和字体，并验证产物为 iPhoneOS/arm64 后才打包。
