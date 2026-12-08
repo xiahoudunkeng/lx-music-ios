@@ -1,0 +1,115 @@
+name: iOS unsigned IPA
+
+on:
+  push:
+    branches: [codex/ios-port]
+  workflow_dispatch:
+    inputs:
+      bundle_id:
+        description: Bundle identifier (your signing tool can replace it)
+        required: true
+        default: cn.toside.music.mobile.ios
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-unsigned-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-15-intel
+    timeout-minutes: 60
+    env:
+      NO_FLIPPER: '1'
+      RCT_NEW_ARCH_ENABLED: '0'
+      BUNDLE_ID: ${{ inputs.bundle_id || 'cn.toside.music.mobile.ios' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+      - name: Select Xcode 16.4
+        run: |
+          sudo xcode-select -s /Applications/Xcode_16.4.app/Contents/Developer
+          xcodebuild -version
+          xcrun simctl list runtimes
+      - name: Install JavaScript dependencies
+        run: |
+          git config --global url."https://github.com/".insteadOf ssh://git@github.com/
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run prepare:ios
+      - name: Validate iOS adapters
+        run: |
+          npm run typecheck
+          npm run typecheck:ios
+          npm run test:ios
+          clang -fobjc-arc -framework Foundation -framework Security \
+            -I ios/LXMusicNative ios/LXMusicNative/LXCrypto.m scripts/ios/crypto-smoke.m \
+            -o /tmp/lx-crypto-smoke
+          /tmp/lx-crypto-smoke
+      - name: Install CocoaPods
+        run: cd ios && bundle exec pod install
+      - name: Archive arm64 app without signing
+        id: archive
+        shell: bash
+        run: |
+          set -o pipefail
+          if [[ ! "$BUNDLE_ID" =~ ^[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$ ]]; then
+            echo 'Invalid bundle identifier' >&2
+            exit 1
+          fi
+          mkdir -p build/ios
+          xcodebuild \
+            -workspace ios/LxMusicMobile.xcworkspace \
+            -scheme LxMusicMobile \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build/ios/DerivedData \
+            -archivePath build/ios/LxMusicMobile.xcarchive \
+            archive \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= \
+            PRODUCT_BUNDLE_IDENTIFIER="$BUNDLE_ID" \
+            | tee build/ios/xcodebuild.log
+      - name: Package IPA for local signing
+        id: package
+        run: bash scripts/ios/package-unsigned.sh
+      - name: Preserve app if IPA packaging fails
+        if: failure() && steps.archive.outcome == 'success' && steps.package.outcome == 'failure'
+        run: |
+          ditto -c -k --keepParent \
+            build/ios/LxMusicMobile.xcarchive/Products/Applications/LxMusicMobile.app \
+            build/ios/LxMusicMobile-unsigned-app.zip
+      - name: Upload app recovery archive
+        if: failure() && steps.archive.outcome == 'success' && steps.package.outcome == 'failure'
+        uses: actions/upload-artifact@v4
+        with:
+          name: LX-Music-iOS-app-recovery
+          path: build/ios/LxMusicMobile-unsigned-app.zip
+          if-no-files-found: error
+          retention-days: 14
+      - name: Upload unsigned IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: LX-Music-iOS-unsigned
+          path: build/ios/LX-Music-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 14
+      - name: Upload build diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: iOS-build-diagnostics
+          path: |
+            build/ios/xcodebuild.log
+            ios/Podfile.lock
+          if-no-files-found: ignore
+          retention-days: 7

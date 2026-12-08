@@ -1,5 +1,5 @@
 import { useEffect, useState, useRef } from 'react'
-import TrackPlayer, { State, Event } from 'react-native-track-player'
+import TrackPlayer, { State, Event } from './native'
 
 /** Get current playback state and subsequent updatates  */
 export const usePlaybackState = () => {
@@ -119,7 +119,7 @@ export function useBufferProgress() {
     let isUnmounted = false
     let preBuffered = 0
     let duration = 0
-    let interval: NodeJS.Timer | null = null
+    let interval: ReturnType<typeof setInterval> | null = null
 
     const clearItv = () => {
       if (!interval) return

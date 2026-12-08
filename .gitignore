@@ -66,3 +66,10 @@ buck-out/
 
 # testing
 /coverage
+
+# Local signing material and distribution archives
+*.p12
+*.p8
+*.mobileprovision
+.env.signing
+/output/

@@ -1,4 +1,5 @@
-import TrackPlayer, { State } from 'react-native-track-player'
+import TrackPlayer, { State } from './native'
+import { Platform } from 'react-native'
 import BackgroundTimer from 'react-native-background-timer'
 import { defaultUrl } from '@/config'
 // import { action as playerAction } from '@/store/modules/player'
@@ -55,6 +56,7 @@ const buildTracks = (musicInfo: LX.Player.PlayMusic, url?: LX.Player.Track['url'
       album,
       artwork,
       userAgent: defaultUserAgent,
+      ...(Platform.OS === 'ios' ? { headers: { 'User-Agent': defaultUserAgent } } : {}),
       musicId: mInfo.id,
       lyric,
       // original: { ...musicInfo },

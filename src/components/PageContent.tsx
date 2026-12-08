@@ -1,5 +1,5 @@
 // import { useEffect, useState } from 'react'
-import { View } from 'react-native'
+import { Platform, SafeAreaView, View } from 'react-native'
 import { useTheme } from '@/store/theme/hook'
 import ImageBackground from '@/components/common/ImageBackground'
 import { useWindowSize } from '@/utils/hooks'
@@ -70,6 +70,14 @@ export default ({ children }: Props) => {
     )
   }, [children, pic, theme, windowSize.height, windowSize.width])
 
+  if (Platform.OS === 'ios') {
+    return (
+      <SafeAreaView style={{ flex: 1, backgroundColor: theme['c-content-background'] }}>
+        <SizeView />
+        {pic ? picComponent : themeComponent}
+      </SafeAreaView>
+    )
+  }
   return (
     <>
       <SizeView />
