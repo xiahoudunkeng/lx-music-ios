@@ -36,10 +36,11 @@ jobs:
         with:
           ruby-version: '3.3'
           bundler-cache: true
-      - name: Select Xcode 16.2
+      - name: Select Xcode 16.4
         run: |
-          sudo xcode-select -s /Applications/Xcode_16.2.app/Contents/Developer
+          sudo xcode-select -s /Applications/Xcode_16.4.app/Contents/Developer
           xcodebuild -version
+          xcrun simctl list runtimes
       - name: Install JavaScript dependencies
         run: |
           git config --global url."https://github.com/".insteadOf ssh://git@github.com/

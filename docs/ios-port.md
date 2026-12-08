@@ -77,4 +77,4 @@ npm run bundle:ios
 
 `prepare:ios` 会为固定版本的 TrackPlayer iOS 源码补上两个遗漏的 Promise resolve，脚本可重复运行。不要手工修改 node_modules；重装后重新运行此脚本。
 
-真正的设备编译需 macOS/Xcode。云端使用 macOS 15、Xcode 16.2、Ruby 3.3、CocoaPods 1.16.2。`scripts/ios/crypto-smoke.m` 在 macOS 上验证 CommonCrypto/Security 的 AES/RSA 格式后再执行设备编译。构建结果必须包含 main.jsbundle、音源预加载脚本和字体，并验证产物为 iPhoneOS/arm64 后才打包。
+真正的设备编译需 macOS/Xcode。云端使用 macOS 15、Xcode 16.4、Ruby 3.3、CocoaPods 1.16.2。`scripts/ios/crypto-smoke.m` 在 macOS 上验证 CommonCrypto/Security 的 AES/RSA 格式后再执行设备编译。构建结果必须包含 main.jsbundle、音源预加载脚本和字体，并验证产物为 iPhoneOS/arm64 后才打包。
