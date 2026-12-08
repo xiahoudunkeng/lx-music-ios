@@ -1,3 +1,5 @@
+> 本分支正在进行个人 iOS 移植，尚未经过原生编译和真机验证。Windows + iPhone 构建/自签流程见 [iOS 适配说明](docs/ios-port.md)。
+
 <p align="center"><a href="https://github.com/lyswhut/lx-music-mobile"><img width="200" src="https://github.com/lyswhut/lx-music-mobile/blob/master/doc/images/icon.png" alt="lx-music logo"></a></p>
 
 <h1 align="center">LX Music 移动版</h1>

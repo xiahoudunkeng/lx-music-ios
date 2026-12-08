@@ -1,4 +1,4 @@
-import TrackPlayer from 'react-native-track-player'
+import TrackPlayer, { IOSCategory, IOSCategoryMode } from './native'
 import { updateOptions, setVolume, setPlaybackRate, migratePlayerCache } from './utils'
 
 // const listenEvent = () => {
@@ -34,6 +34,8 @@ const initial = async({ volume, playRate, cacheSize, isHandleAudioFocus, isEnabl
     handleAudioFocus: isHandleAudioFocus,
     audioOffload: isEnableAudioOffload,
     autoUpdateMetadata: false,
+    iosCategory: IOSCategory.Playback,
+    iosCategoryMode: IOSCategoryMode.Default,
   })
   global.lx.playerStatus.isInitialized = true
   global.lx.playerStatus.isIniting = false

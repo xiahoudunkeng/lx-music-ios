@@ -1,3 +1,4 @@
+import { Platform } from 'react-native'
 import { memo } from 'react'
 
 import Section from '../../components/Section'
@@ -23,15 +24,15 @@ export default memo(() => {
     <Section title={t('setting_player')}>
       <IsSavePlayTime />
       <IsAutoCleanPlayedList />
-      <IsHandleAudioFocus />
-      <IsEnableAudioOffload />
+      {Platform.OS === 'android' ? <IsHandleAudioFocus /> : null}
+      {Platform.OS === 'android' ? <IsEnableAudioOffload /> : null}
       <IsShowBluetoothLyric />
       <IsShowBluetoothFullLyric />
       <IsShowNotificationImage />
       <IsShowLyricTranslation />
       <IsShowLyricRoma />
       <IsS2T />
-      <MaxCache />
+      {Platform.OS === 'android' ? <MaxCache /> : null}
       <PlayHighQuality />
     </Section>
   )

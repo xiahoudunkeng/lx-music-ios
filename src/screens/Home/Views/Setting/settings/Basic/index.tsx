@@ -1,3 +1,4 @@
+import { Platform } from 'react-native'
 import { memo } from 'react'
 
 import Theme from '../Theme'
@@ -28,11 +29,11 @@ export default memo(() => {
       <IsStartupAutoPlay />
       <IsStartupPushPlayDetailScreen />
       <IsShowBackBtn />
-      <IsShowExitBtn />
+      {Platform.OS === 'android' ? <IsShowExitBtn /> : null}
       <IsAutoHidePlayBar />
       <IsHomePageScroll />
       <IsAllowProgressBarSeek />
-      <IsUseSystemFileSelector />
+      {Platform.OS === 'android' ? <IsUseSystemFileSelector /> : null}
       <IsAlwaysKeepStatusbarHeight />
       <Theme />
       <DrawerLayoutPosition />

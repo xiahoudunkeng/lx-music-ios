@@ -1,3 +1,4 @@
+import { Platform } from 'react-native'
 import { compareVer } from '@/utils'
 import { downloadNewVersion, getVersionInfo } from '@/utils/version'
 import versionActions from '@/store/version/action'
@@ -20,6 +21,8 @@ export const hideModal = (componentId: string) => {
 }
 
 export const checkUpdate = async() => {
+  // Upstream releases are APKs; iOS updates are installed by re-signing a new IPA.
+  if (Platform.OS === 'ios') return
   versionActions.setVersionInfo({ status: 'checking' })
   let versionInfo: InitState['versionInfo'] = { ...versionState.versionInfo }
   try {

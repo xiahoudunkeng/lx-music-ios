@@ -1,3 +1,4 @@
+import { Platform } from 'react-native'
 import { forwardRef, useImperativeHandle, useMemo, useState } from 'react'
 
 import Basic from './settings/Basic'
@@ -11,7 +12,7 @@ import Other from './settings/Other'
 import Version from './settings/Version'
 import About from './settings/About'
 
-export const SETTING_SCREENS = [
+const ALL_SETTING_SCREENS = [
   'basic',
   'player',
   'lyric_desktop',
@@ -24,7 +25,8 @@ export const SETTING_SCREENS = [
   'about',
 ] as const
 
-export type SettingScreenIds = typeof SETTING_SCREENS[number]
+export type SettingScreenIds = typeof ALL_SETTING_SCREENS[number]
+export const SETTING_SCREENS = ALL_SETTING_SCREENS.filter(id => Platform.OS !== 'ios' || id !== 'lyric_desktop')
 
 // interface MainProps {
 //   onUpdateActiveId: (id: string) => void
