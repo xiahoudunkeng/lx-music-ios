@@ -12,9 +12,9 @@
 | 兼容性回归测试 | 12/12 通过 | Node 测试、转译后的 iOS JS 适配层及模拟原生接口 |
 | iOS Metro Release bundle | 通过 | 生成 main.jsbundle，复制 8 个资源 |
 | 配置静态检查 | 通过 | workflow YAML、plist、storyboard XML、打包 shell 语法 |
-| Xcode 原生设备编译 | 进行中 | GitHub macOS 15 Intel / Xcode 16.4，运行 48013396828 |
+| Xcode 原生设备编译 | 通过 | GitHub macOS 15 Intel / Xcode 16.4，运行 48013396828：ARCHIVE SUCCEEDED |
 | CommonCrypto/Security 原生加密测试 | 通过 | GitHub macOS runner 上运行 crypto-smoke.m，验证 AES/RSA 格式 |
-| unsigned IPA 打包 | 未运行 | 需要先完成原生编译 |
+| unsigned IPA 打包 | 待重试 | 上次归档成功；架构检查的 lipo 参数顺序导致打包失败，已修正 |
 | Windows 重签名及安装 | 未运行 | 由用户在本机提供自己的 Apple ID 或证书 |
 | iPhone 16 Pro Max 真机验证 | 未运行 | 启动、音源、播放、锁屏、控制中心、音频打断、连续切歌 |
 

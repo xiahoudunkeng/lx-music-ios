@@ -10,7 +10,7 @@ test -s "$app/LXMusicNative.bundle/icomoon.ttf"
 platform="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleSupportedPlatforms:0' "$app/Info.plist")"
 [[ "$platform" == 'iPhoneOS' ]] || { echo 'Expected a device build, not a simulator build' >&2; exit 1; }
 executable="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$app/Info.plist")"
-lipo -verify_arch arm64 "$app/$executable"
+lipo "$app/$executable" -verify_arch arm64
 # Work in a new directory instead of deleting a previous Payload or build.
 staging="$(mktemp -d "$repo_root/build/ios/package.XXXXXX")"
 mkdir -p "$staging/Payload"
